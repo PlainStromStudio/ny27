@@ -610,22 +610,33 @@ let whistleBuffer = null;
 let boomBuffer = null;
 let soundsLoading = false;
 
-async function loadSoundBuffers() {
+async function loadFireworksAudio() {
   if (!audioCtx || soundsLoading || (whistleBuffer && boomBuffer)) return;
   soundsLoading = true;
 
   const whistleUrl = `${import.meta.env.BASE_URL}whistle.mp3`;
   const boomUrl = `${import.meta.env.BASE_URL}explosion.mp3`;
 
-  const [wRes, bRes] = await Promise.all([fetch(whistleUrl), fetch(boomUrl)]);
-  const [wArr, bArr] = await Promise.all([
-    wRes.arrayBuffer(),
-    bRes.arrayBuffer(),
-  ]);
+  try {
+    const [wRes, bRes] = await Promise.all([fetch(whistleUrl), fetch(boomUrl)]);
+    if (!wRes.ok || !bRes.ok) {
+      throw new Error(`Audio fetch failed: whistle=${wRes.status}, boom=${bRes.status}`);
+    }
 
-  whistleBuffer = await audioCtx.decodeAudioData(wArr);
-  boomBuffer = await audioCtx.decodeAudioData(bArr);
-  soundsLoading = false;
+    const [wArr, bArr] = await Promise.all([
+      wRes.arrayBuffer(),
+      bRes.arrayBuffer(),
+    ]);
+
+    [whistleBuffer, boomBuffer] = await Promise.all([
+      audioCtx.decodeAudioData(wArr),
+      audioCtx.decodeAudioData(bArr),
+    ]);
+  } catch (err) {
+    console.error("Failed to load fireworks audio:", err);
+  } finally {
+    soundsLoading = false;
+  }
 }
 
 function ensureAudio() {
