@@ -610,8 +610,8 @@ let whistleBuffer = null;
 let boomBuffer = null;
 let soundsLoading = false;
 
-import whistleUrl from "./ny27/whistle.mp3";
-import boomUrl from "./ny27/explosion.mp3";
+import whistleUrl from "whistle.mp3";
+import boomUrl from "explosion.mp3";
 
 async function loadSoundBuffers() {
   if (!audioCtx || soundsLoading || (whistleBuffer && boomBuffer)) return;
