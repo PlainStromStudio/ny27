@@ -614,8 +614,8 @@ async function loadSoundBuffers() {
   if (!audioCtx || soundsLoading || (whistleBuffer && boomBuffer)) return;
   soundsLoading = true;
 
-  const whistleUrl = "Fireworks Whistle Sound Effect.mp3";
-  const boomUrl = "Loud Fireworks (Bass Boosted).mp3";
+  const whistleUrl = "whistle.mp3";
+  const boomUrl = "explosion.mp3";
 
   const [wRes, bRes] = await Promise.all([fetch(whistleUrl), fetch(boomUrl)]);
   const [wArr, bArr] = await Promise.all([
