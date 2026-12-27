@@ -610,7 +610,7 @@ let whistleBuffer = null;
 let boomBuffer = null;
 let soundsLoading = false;
 
-async function loadFireworksAudio() {
+async function loadSoundBuffers() {
   if (!audioCtx || soundsLoading || (whistleBuffer && boomBuffer)) return;
   soundsLoading = true;
 
