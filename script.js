@@ -614,8 +614,8 @@ async function loadSoundBuffers() {
   if (!audioCtx || soundsLoading || (whistleBuffer && boomBuffer)) return;
   soundsLoading = true;
 
-  const whistleUrl = "/ny27/whistle.mp3";
-  const boomUrl = "/ny27/explosion.mp3";
+  const whistleUrl = `${import.meta.env.BASE_URL}whistle.mp3`;
+  const boomUrl = `${import.meta.env.BASE_URL}explosion.mp3`;
 
   const [wRes, bRes] = await Promise.all([fetch(whistleUrl), fetch(boomUrl)]);
   const [wArr, bArr] = await Promise.all([
