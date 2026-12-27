@@ -854,7 +854,7 @@ function endOverlay() {
   );
 }
 
-overlay.addEventListener("pointerdown", () => {
+overlay.addEventListener("click", () => {
   if (isEnding || isAnimatingText) return;
   messagenum += 1;
 
