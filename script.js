@@ -610,12 +610,12 @@ let whistleBuffer = null;
 let boomBuffer = null;
 let soundsLoading = false;
 
+import whistleUrl from "./ny27/whistle.mp3";
+import boomUrl from "./ny27/explosion.mp3";
+
 async function loadSoundBuffers() {
   if (!audioCtx || soundsLoading || (whistleBuffer && boomBuffer)) return;
   soundsLoading = true;
-
-  const whistleUrl = "whistle.mp3";
-  const boomUrl = "explosion.mp3";
 
   const [wRes, bRes] = await Promise.all([fetch(whistleUrl), fetch(boomUrl)]);
   const [wArr, bArr] = await Promise.all([
